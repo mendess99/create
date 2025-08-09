@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create - Plataforma de Criatividade e Build Battle</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html, body {
+            height: 100%;
+        }
+        body {
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: linear-gradient(180deg, #0b1020 0%, #071027 60%);
+            color: #e6eef8;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.4;
+        }
+
+        .site {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(2, 8, 23, 0.7);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 28px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+        }
+        .logo {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .logo img {
+            width: 56px;
+            height: 56px;
+            border-radius: 8px;
+        }
+        .logo h1 {
+            font-size: 18px;
+            letter-spacing: 0.6px;
+        }
+        .logo p {
+            font-size: 11px;
+            color: #bcd6ff;
+            margin-top: 2px;
+        }
+
+        nav {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .nav-btn {
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 13px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            cursor: pointer;
+            color: inherit;
+        }
+        .nav-btn.primary {
+            background: linear-gradient(90deg, #6ee7b7, #60a5fa);
+            color: #04111b;
+            border: none;
+            box-shadow: 0 6px 18px rgba(96, 165, 250, 0.12);
+        }
+
+        .hero {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+            padding: 48px 48px;
+            background-image: linear-gradient(180deg, rgba(6, 10, 25, 0.2), transparent);
+        }
+        .hero-left {
+            flex: 1;
+        }
+        .hero h2 {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+        .hero p {
+            max-width: 620px;
+            color: #cfe6ff;
+        }
+        .cta-row {
+            margin-top: 18px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .btn.discord {
+            background: linear-gradient(90deg, #7289da, #5b6ea6);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: background 0.3s, transform 0.3s;
+        }
+        .btn.discord:hover {
+            background: linear-gradient(90deg, #5b6ea6, #7289da);
+            transform: translateY(-2px);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            padding: 28px;
+        }
+        .card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.025);
+            box-shadow: 0 6px 18px rgba(3, 8, 20, 0.5);
+        }
+        .card h3 {
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+        .card p {
+            font-size: 13px;
+            color: #cfe6ff;
+        }
+
+        .server-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 28px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.00));
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+        }
+        .info-item {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .chip {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+        }
+        .discord-chip {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .footer {
+            padding: 18px 28px;
+            font-size: 13px;
+            color: #9fb7e6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Tutorial Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 10px;
+            color: #e6eef8;
+            max-width: 500px;
+            text-align: left;
+        }
+        .modal h2 {
+            margin-bottom: 10px;
+        }
+        .modal p {
+            margin-bottom: 10px;
+        }
+        .close-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Help Modal */
+        .help-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .help-modal-content {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 10px;
+            color: #e6eef8;
+            max-width: 500px;
+            text-align: left;
+        }
+        .help-modal h2 {
+            margin-bottom: 10px;
+        }
+        .help-modal p {
+            margin-bottom: 10px;
+        }
+        .help-close-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Clan Modal */
+        .clan-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .clan-modal-content {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 10px;
+            color: #e6eef8;
+            max-width: 500px;
+            text-align: left;
+        }
+        .clan-modal h2 {
+            margin-bottom: 10px;
+        }
+        .clan-modal p {
+            margin-bottom: 10px;
+        }
+        .clan-close-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .features {
+                grid-template-columns: repeat(1, 1fr);
+            }
+            .topbar {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="site">
+        <header class="topbar">
+            <div class="logo">
+                <img src="https://i.imgur.com/myBEMBj.png" alt="Logo da Create" style="width: 56px; height: 56px; border-radius: 8px;">
+                <div>
+                    <h1>Create</h1>
+                    <p>Comunidade • Plots • Build Battle</p>
+                </div>
+            </div>
+            <nav>
+                <button class="nav-btn" id="tutorial-btn">Como Jogar</button>
+                <button class="nav-btn" id="help-btn">Ajuda</button>
+                <button class="nav-btn" id="clan-btn">Entrar no Clan</button>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="hero-left">
+                    <h2>Bem-vindo à Create</h2>
+                    <p>Um servidor de Minecraft Java onde todos são bem-vindos para se divertir e criar. Aqui você encontra Build Battle para desafiar sua criatividade e plots para construir livremente o que imaginar. Junte-se à nossa comunidade e comece a construir hoje mesmo!</p>
+                    <div class="cta-row">
+                        <a href="https://discord.gg/AfwKpNs57V" target="_blank" class="btn discord">Entrar no Discord</a>
+                    </div>
+                </div>
+                <div class="hero-right" style="text-align: center;">
+                    <img src="https://i.imgur.com/domnj8a.jpeg" alt="Construa sua área criativa" style="width: 320px; height: auto; border-radius: 8px;">
+                    <small style="color:#9fb7e6;margin-top:6px; display: block;">Construa sua área criativa</small>
+                </div>
+            </section>
+
+            <section class="features">
+                <div class="card">
+                    <h3>Plots</h3>
+                    <p>Um espaço reservado onde o jogador pode construir com segurança e liberdade. Só o dono e jogadores permitidos pode modificar a área, garantindo proteção das construções e organização do servidor.</p>
+                </div>
+                <div class="card">
+                    <h3>Build Battle</h3>
+                    <p>É um mini-game onde jogadores competem para construir o melhor projeto dentro de um tema definido em um tempo limitado. Após construir, todos votam nas criações uns dos outros para escolher o vencedor.</p>
+                </div>
+                <div class="card">
+                    <h3>Eventos</h3>
+                    <p>Campeonatos de build battle e speed builders. Mostre suas habilidades em desafios intensos e divertidos, competindo contra outros jogadores para conquistar o topo!</p>
+                </div>
+            </section>
+        </main>
+
+        <div class="server-info">
+            <div class="info-item">
+                <div class="chip">IP: <strong style="margin-left:8px">create.bed.ovh</strong></div>
+                <div class="chip">Versão: <strong style="margin-left:8px">1.21</strong></div>
+            </div>
+            <div class="info-item">
+                <div class="discord-chip">
+                    <div class="chip">Discord</div>
+                    <div style="font-size:13px;color:#cfe6ff">discord.gg/AfwKpNs57V</div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div>© <strong>Create</strong> • Todos os direitos reservados</div>
+            <div>Feito por: mendess_99</div>
+        </footer>
+    </div>
+
+    <!-- Tutorial Modal -->
+    <div class="modal" id="tutorial-modal">
+        <div class="modal-content">
+            <h2>Como Jogar</h2>
+            <p>1. Abra o Minecraft Java Edition.</p>
+            <p>2. Certifique-se de que a versão selecionada no launcher seja a 1.21.</p>
+            <p>3. No menu principal, clique em “Multiplayer”.</p>
+            <p>4. Clique em “Adicionar servidor”.</p>
+            <p>5. No campo de endereço, digite: <strong>create.bed.ovh</strong></p>
+            <p>6. Clique em “Concluído” e depois selecione o servidor na lista.</p>
+            <p>7. Clique em “Entrar no servidor” e comece a jogar!</p>
+            <button class="close-btn" onclick="closeModal()">Fechar</button>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div class="help-modal" id="help-modal">
+        <div class="help-modal-content">
+            <h2>Precisa de ajuda?</h2>
+            <p>Para qualquer dúvida ou suporte, entre no nosso Discord e abra um ticket na área de atendimento. Nossa equipe está pronta para ajudar você!</p>
+            <button class="help-close-btn" onclick="closeHelpModal()">Fechar</button>
+        </div>
+    </div>
+
+    <!-- Clan Modal -->
+    <div class="clan-modal" id="clan-modal">
+        <div class="clan-modal-content">
+            <h2>Como Entrar no Clan</h2>
+            <p>Temos clans de Build Battle e Quick Builders para todos os níveis. Para se juntar, entre no nosso Discord e abra um ticket na área de recrutamento. Venha fazer parte da equipe e mostrar seu talento!</p>
+            <button class="clan-close-btn" onclick="closeClanModal()">Fechar</button>
+        </div>
+    </div>
+
+    <script>
+        // Modal functionality
+        const tutorialBtn = document.getElementById('tutorial-btn');
+        const tutorialModal = document.getElementById('tutorial-modal');
+        const helpBtn = document.getElementById('help-btn');
+        const helpModal = document.getElementById('help-modal');
+        const clanBtn = document.getElementById('clan-btn');
+        const clanModal = document.getElementById('clan-modal');
+
+        tutorialBtn.addEventListener('click', () => {
+            tutorialModal.style.display = 'flex';
+        });
+
+        helpBtn.addEventListener('click', () => {
+            helpModal.style.display = 'flex';
+        });
+
+        clanBtn.addEventListener('click', () => {
+            clanModal.style.display = 'flex';
+        });
+
+        function closeModal() {
+            tutorialModal.style.display = 'none';
+        }
+
+        function closeHelpModal() {
+            helpModal.style.display = 'none';
+        }
+
+        function closeClanModal() {
+            clanModal.style.display = 'none';
+        }
+
+        // Copy IP function
+        function copyIP() {
+            navigator.clipboard.writeText('create.bed.ovh');
+            alert('IP copiado para a área de transferência!');
+        }
+    </script>
+</body>
+</html>
